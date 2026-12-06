@@ -70,3 +70,35 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_ipv4" {
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }
+
+
+data "aws_ami" "ubuntu_D" {
+  most_recent = true
+  owners      = ["099720109477"]
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
+resource "aws_instance" "ec2_D" {
+  ami                         = data.aws_ami.ubuntu_D.id
+  instance_type               = "t3.micro"
+  subnet_id                   = aws_subnet.my_subnet_D.id
+  vpc_security_group_ids      = [aws_security_group.security_group_D.id]
+  associate_public_ip_address = true
+
+  tags = {
+    Name = "CIM-D-ec2"
+  }
+}
+
+output "ec2_D_public_ip" {
+  value = aws_instance.ec2_D.public_ip
+}
