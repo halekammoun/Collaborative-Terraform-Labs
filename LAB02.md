@@ -13,19 +13,19 @@ Les deux conteneurs doivent communiquer à travers un réseau Docker dédié.
 ## Architecture cible
 
 ```mermaid
+
 flowchart TB
     User(("Utilisateur"))
-    subgraph Docker["Environnement Docker"]
-        Network["Réseau Docker dédié"]
-        Nginx["Conteneur Nginx<br/>Port 8080"]
-        Backend["Conteneur Backend Python"]
-        Volume["Volume Docker<br/>Persistance des données"]
-
-        Nginx <--> Network
-        Backend <--> Network
-        Backend --- Volume
+    subgraph Docker["Docker"]
+        Network["Réseau Docker : app-network"]
+        Nginx["Nginx Frontend<br/>Port 8080:80"]
+        Python["Python Backend<br/>Port interne 5000"]
+        Nginx -->|"HTTP / proxy_pass"| Python
+        Nginx --- Network
+        Python --- Network
     end
     User --> Nginx
+
 ```
 
 
