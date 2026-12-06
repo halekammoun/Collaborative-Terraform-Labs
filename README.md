@@ -26,36 +26,4 @@ git add .
 git commit -m "Groupe 1 : réalisation de la tâche assignée"
 git push -u origin CIM-J-A
 ```
-# LAB 1
-[doc](https://registry.terraform.io/providers/hashicorp/aws/latest)
-Il faut distinguer trois notions dans le doc :
-- Inputs : les paramètres que tu peux choisir et transmettre au module.
-- Resources : les ressources AWS que le module peut créer en interne.
-- Outputs : les informations que le module te retourne après sa configuration, comme l'ID du VPC.
 
-```mermaid
-flowchart TB
-    Internet(("Internet"))
-
-    G1["G1 — VPC<br/>10.0.0.0/16"]
-
-    subgraph AWS["AWS — Infrastructure"]
-        G2["G2 — Public Subnet<br/>10.0.1.0/24"]
-        G3["G3 — Internet Gateway"]
-        G4["G4 — Route Table<br/>0.0.0.0/0 → IGW"]
-        G5["G5 — Security Group<br/>HTTP : 80<br/>SSH : 22"]
-        G6["G6 — EC2 Ubuntu<br/>t3.micro"]
-
-        G2 --> G6
-        G5 --> G6
-        G4 --> G2
-        G3 --> G4
-    end
-
-    G1 --> G2
-    G1 --> G3
-    G1 --> G4
-    G1 --> G5
-
-    Internet <--> G3
-```
